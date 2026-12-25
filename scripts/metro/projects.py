@@ -6,6 +6,10 @@ DATA=json.loads((SRC/'projects.json').read_text(encoding='utf-8'))
 E=lambda v:html.escape(str(v),quote=True)
 def text(value,lang):return value.get(lang,'') if isinstance(value,dict) else value
 def route(lang,slug=''):return ('/vi' if lang=='vi' else '')+'/projects/'+(slug+'/' if slug else '')
+def services(lang):return ('/vi' if lang=='vi' else '')+'/services/'
+def invite(lang):
+ vi=lang=='vi'
+ return '<section class="project-invite"><h2>'+('Bạn đang có bài toán tương tự?' if vi else 'Working on a similar problem?')+'</h2><p>'+('Gửi mục tiêu, kênh đang chạy và điểm đang vướng để cùng trao đổi.' if vi else 'Send your goal, current channels and where things are stuck.')+'</p><div class="invite-actions"><a class="btn pri" href="mailto:hello@tuando.work">'+('Gửi bài toán' if vi else 'Send your problem')+f'</a><a class="btn" href="{services(lang)}">'+('Xem dịch vụ' if vi else 'View services')+'</a></div></section>'
 def number(metric,lang):
  value=metric['value'];kind=metric['format'];decimals=metric.get('decimals',0)
  if kind=='range-thousand':return f'{value[0]//1000}–{value[1]//1000}K'
@@ -38,4 +42,4 @@ def detail(p,lang):
  meta=('Tư vấn marketing freelance' if vi else 'Freelance marketing consultant')+' · '+text(p['industry'],lang)
  if 'period' in p:meta+=' · '+text(p['period'],lang)
  index=DATA.index(p);following=DATA[(index+1)%len(DATA)]
- return '<main id="main" class="w project-page">'+breadcrumb(lang,p['name'])+f'<article class="project-detail"><header class="project-intro">{logo(p)}<p class="m muted">{E(meta)}</p><h1>{E(text(p["title"],lang))}</h1><p class="project-summary">{E(text(p["summary"],lang))}</p></header><section class="project-channels"><h2>'+('Kênh triển khai' if vi else 'Channels')+'</h2><div class="channels">'+channels(p)+'</div></section><section class="project-results"><div class="results-heading"><h2>'+('Kết quả' if vi else 'Results')+'</h2><p class="m muted">'+E(text(p['results_scope'],lang))+f'</p></div><dl class="metrics-grid" style="--metric-columns:{min(4,len(p["metrics"]))}">{cards}</dl></section><nav class="page-steps" aria-label="'+('Điều hướng dự án' if vi else 'Project navigation')+f'"><a class="btn" href="{route(lang)}">'+('Tất cả dự án' if vi else 'All projects')+f'</a><a class="btn" href="{route(lang,following["slug"])}">{E(following["name"])} →</a></nav></article></main>'
+ return '<main id="main" class="w project-page">'+breadcrumb(lang,p['name'])+f'<article class="project-detail"><header class="project-intro">{logo(p)}<p class="m muted">{E(meta)}</p><h1>{E(text(p["title"],lang))}</h1><p class="project-summary">{E(text(p["summary"],lang))}</p></header><section class="project-channels"><h2>'+('Kênh triển khai' if vi else 'Channels')+'</h2><div class="channels">'+channels(p)+'</div></section><section class="project-results"><div class="results-heading"><h2>'+('Kết quả' if vi else 'Results')+'</h2><p class="m muted">'+E(text(p['results_scope'],lang))+f'</p></div><dl class="metrics-grid" style="--metric-columns:{min(4,len(p["metrics"]))}">{cards}</dl></section>{invite(lang)}<nav class="page-steps" aria-label="'+('Điều hướng dự án' if vi else 'Project navigation')+f'"><a class="btn" href="{route(lang)}">'+('Tất cả dự án' if vi else 'All projects')+f'</a><a class="btn" href="{route(lang,following["slug"])}">{E(following["name"])} →</a></nav></article></main>'

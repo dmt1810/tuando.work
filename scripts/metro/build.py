@@ -27,7 +27,7 @@ def tags(station,data):
 
 def footer(lang,data):
  t=UI[lang]
- return f'<footer id="contact" class="contact"><div class="w contact-inner"><h2>{t["footer"]}</h2><div><div class="contact-links"><a href="mailto:{data["person"]["email"]}">{data["person"]["email"]}</a><a href="{data["person"]["linkedin"]}">LinkedIn</a><a href="/cv.pdf" download>{t["download"]} (PDF)</a></div><p class="m contact-date">{t["updated"]}: 2026-10-21</p></div></div></footer>'
+ return f'<footer id="contact" class="contact"><div class="w contact-inner"><h2>{t["footer"]}</h2><div><div class="contact-links"><a href="mailto:{data["person"]["email"]}">{data["person"]["email"]}</a><a href="{data["person"]["linkedin"]}">LinkedIn</a><a href="{projects.services(lang)}">{"Dịch vụ" if lang=="vi" else "Services"}</a><a href="/cv.pdf" download>{t["download"]} (PDF)</a></div><p class="m contact-date">{t["updated"]}: 2026-10-21</p></div></div></footer>'
 
 def shell(lang,data,title,body,slug=None,page_path=None,page_description=None):
  t=UI[lang]; home=route(lang); other='vi' if lang=='en' else 'en'
@@ -118,7 +118,7 @@ if __name__=='__main__':
  urls=[]
  for lang in ['en','vi']:
   data=json.loads((SRC/f'content.{lang}.json').read_text(encoding='utf-8'))
-  document=shell(lang,data,data['hero']['title'],home(data,lang))
+  document=shell(lang,data,data['hero']['seo_title'],home(data,lang))
   write(('vi/' if lang=='vi' else '')+'index.html',document);urls.append(route(lang))
   if lang=='en':write('Main.dc.html',document)
   listing=shell(lang,data,'Dự án' if lang=='vi' else 'Projects',projects.listing(lang),page_path=projects.route(lang),page_description='Các dự án marketing freelance của Đỗ Mạnh Tuấn.' if lang=='vi' else 'Freelance marketing projects by Tuan Do.')

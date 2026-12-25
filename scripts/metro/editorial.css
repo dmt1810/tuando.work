@@ -445,3 +445,20 @@
   margin: 0;
   color: #5b554a;
 }
+
+.project-invite {
+  margin-top: 40px;
+  padding: 24px;
+  border: 2px solid #17140f;
+}
+.project-invite h2 {
+  margin: 0 0 8px;
+}
+.project-invite p {
+  margin: 0 0 16px;
+}
+.invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
