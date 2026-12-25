@@ -4,7 +4,7 @@ Growth marketing across Southeast Asia: paid acquisition, CRM, analytics and the
 
 [Live portfolio](https://tuando.work) · [LinkedIn](https://linkedin.com/in/dmt1810) · [Email](mailto:hello@tuando.work)
 
-Bilingual portfolio with an interactive career metro map, freelance case studies and printable CV. Astro generates static pages with self-hosted fonts and no runtime third-party requests.
+Bilingual portfolio with an interactive career metro map, freelance case studies and printable CV. Astro generates static pages with self-hosted fonts and no third-party requests except Cloudflare Web Analytics.
 
 ## Selected outcomes
 

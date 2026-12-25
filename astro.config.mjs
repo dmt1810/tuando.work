@@ -14,7 +14,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      // The /work/ project aliases are canonicalized to /projects/.
+      filter: (page) =>
+        !page.includes('/404') &&
+        !/\/work\/(catsa|cenhomes|dichung|hncc)\/$/.test(page),
       i18n: { defaultLocale: 'en', locales: { en: 'en', vi: 'vi' } },
     }),
   ],
